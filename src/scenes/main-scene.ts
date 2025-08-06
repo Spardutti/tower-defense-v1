@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 
+import { SCENE_KEYS } from '../constants/scene-keys';
 import { UIFactory } from '../factories/ui-factory';
 import { ThemeManager } from '../managers/theme-manager';
 
@@ -7,7 +8,7 @@ export class MainScene extends Phaser.Scene {
   private ui!: UIFactory;
 
   constructor() {
-    super({ key: 'mainScene' });
+    super({ key: SCENE_KEYS.MAIN_SCENE });
   }
 
   preload(): void {}
@@ -38,6 +39,6 @@ export class MainScene extends Phaser.Scene {
   }
 
   private startGame(): void {
-    console.log('start game');
+    this.scene.start(SCENE_KEYS.GAME_SCENE);
   }
 }
