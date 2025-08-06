@@ -1,10 +1,12 @@
 import Phaser from "phaser";
 import { ThemeManager } from "../managers/theme-manager";
+import { UIFactory } from "../factories/ui-factory";
 
 
 
 export class MainScene extends Phaser.Scene {
-  private themeManager!: ThemeManager;
+  private ui!: UIFactory;
+
   constructor() {
     super({ key: 'mainScene' });
   }
@@ -12,31 +14,14 @@ export class MainScene extends Phaser.Scene {
   preload() { }
 
   create() {
-    this.themeManager = ThemeManager.getInstance();
-    const theme = this.themeManager.getCurrentTheme();
+    this.ui = new UIFactory(this)
+    const theme = ThemeManager.getInstance().getCurrentTheme();
 
-    // Title
-    this.add.text(this.cameras.main.centerX, this.cameras.main.centerY, 'Tower Defense', theme.typography.title).setOrigin(0.5, 1);
-
-    // Start Button
-    const startButton = this.add.text(this.cameras.main.centerX, this.cameras.main.centerY + theme.layout.spacing.lg, 'Start', theme.typography.button).setOrigin(0.5, -1);
-    startButton.setInteractive({ useHandCursor: true });
-
-    startButton.on('pointerover', () => {
-      startButton.setTint(theme.effects.buttonHoverTint);
-    });
-    startButton.on('pointerout', () => {
-      startButton.clearTint();
+    this.ui.createText(this.cameras.main.centerX, this.cameras.main.centerY + theme.layout.spacing.lg, 'Tower Defense', 'title').setOrigin(0.5, 1);
+    this.ui.createButton(this.cameras.main.centerX, this.cameras.main.centerY + theme.layout.spacing.lg + theme.layout.spacing.md, 'Start', 'button', () => {
+      this.startGame();
     });
 
-    startButton.on('pointerdown', () => {
-      startButton.setTint(theme.effects.buttonPressTint);
-      this.startGame()
-    });
-
-    startButton.on('pointerup', () => {
-      startButton.clearTint();
-    });
   }
 
   private startGame() {
