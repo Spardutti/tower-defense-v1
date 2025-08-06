@@ -1,8 +1,7 @@
-import Phaser from "phaser";
-import { ThemeManager } from "../managers/theme-manager";
-import { UIFactory } from "../factories/ui-factory";
+import Phaser from 'phaser';
 
-
+import { UIFactory } from '../factories/ui-factory';
+import { ThemeManager } from '../managers/theme-manager';
 
 export class MainScene extends Phaser.Scene {
   private ui!: UIFactory;
@@ -11,21 +10,34 @@ export class MainScene extends Phaser.Scene {
     super({ key: 'mainScene' });
   }
 
-  preload() { }
+  preload(): void {}
 
-  create() {
-    this.ui = new UIFactory(this)
+  create(): void {
+    this.ui = new UIFactory(this);
     const theme = ThemeManager.getInstance().getCurrentTheme();
 
-    this.ui.createText(this.cameras.main.centerX, this.cameras.main.centerY + theme.layout.spacing.lg, 'Tower Defense', 'title').setOrigin(0.5, 1);
-    this.ui.createButton(this.cameras.main.centerX, this.cameras.main.centerY + theme.layout.spacing.lg + theme.layout.spacing.md, 'Start', 'button', () => {
-      this.startGame();
-    });
-
+    this.ui
+      .createText(
+        this.cameras.main.centerX,
+        this.cameras.main.centerY + theme.layout.spacing.lg,
+        'Tower Defense',
+        'title'
+      )
+      .setOrigin(0.5, 1);
+    this.ui.createButton(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY +
+        theme.layout.spacing.lg +
+        theme.layout.spacing.md,
+      'Start',
+      'button',
+      () => {
+        this.startGame();
+      }
+    );
   }
 
-  private startGame() {
-    console.log('start game')
+  private startGame(): void {
+    console.log('start game');
   }
 }
-
