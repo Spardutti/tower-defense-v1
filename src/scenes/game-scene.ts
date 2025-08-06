@@ -1,8 +1,10 @@
 import { SCENE_KEYS } from '../constants/scene-keys';
 import { UIFactory } from '../factories/ui-factory';
+import { GridRenderer } from '../ui/grid-renderer';
 
 export class GameScene extends Phaser.Scene {
   private ui!: UIFactory;
+  private gridRenderer!: GridRenderer;
 
   constructor() {
     super({ key: SCENE_KEYS.GAME_SCENE });
@@ -12,6 +14,9 @@ export class GameScene extends Phaser.Scene {
 
   create(): void {
     this.ui = new UIFactory(this);
+    this.gridRenderer = new GridRenderer(this);
+
+    this.setUpGrid();
 
     this.ui.createText(
       this.cameras.main.centerX,
@@ -35,5 +40,13 @@ export class GameScene extends Phaser.Scene {
 
   private backToMenu(): void {
     this.scene.start(SCENE_KEYS.MAIN_SCENE);
+  }
+
+  private setUpGrid(): void {
+    this.gridRenderer.createSamplePath();
+
+    this.gridRenderer.renderGrid();
+    this.gridRenderer.renderCellTypes();
+    this.gridRenderer.addGridInteractivity();
   }
 }
