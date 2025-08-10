@@ -1,15 +1,15 @@
-import './style.css';
 import { Game, type Types } from 'phaser';
 
-import { GameScene } from './scenes/game-scene.ts';
-import { MainScene } from './scenes/main-scene.ts';
+import { GAME_WIDTH, GAME_HEIGHT } from './constants/game-constants';
+import { SceneRegistry } from './scenes/SceneRegistry';
+
+import './style.css';
 
 const config: Types.Core.GameConfig = {
   type: Phaser.AUTO,
-  width: 800,
-  height: 600,
-  scene: [MainScene, GameScene],
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+  scene: SceneRegistry.getAllScenes(),
 };
 
-const game = new Game(config);
-console.log('🚀 ~ game initialized:', game.config);
+new Game(config);
